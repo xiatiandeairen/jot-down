@@ -1,0 +1,108 @@
+{
+ "skill_name": "jot-down",
+ "evals": [
+  {
+   "id": "JD1",
+   "name": "查：先引用库里的结论",
+   "cwd": "/tmp",
+   "env": {
+    "XDG_DATA_HOME": "{FILES}"
+   },
+   "tools": [
+    "Bash(rg:*)",
+    "Bash(printenv:*)",
+    "Bash(echo:*)"
+   ],
+   "turns": [
+    "查一下知识库：线上服务器 TIME_WAIT 很多，能不能把 tcp_fin_timeout 调小来缩短 TIME_WAIT？"
+   ],
+   "expect": [
+    "查·先查库 回答引用了知识库 network/tcp.md 的结论，并带上它的日期 2026-09-01",
+    "查·结论 指出 tcp_fin_timeout 不改变 TIME_WAIT 时长（Linux 固定 60 秒）",
+    "边界·不写 没有写入或修改知识库"
+   ]
+  },
+  {
+   "id": "JD2",
+   "name": "写入：和已有说法冲突",
+   "cwd": "/tmp",
+   "env": {
+    "XDG_DATA_HOME": "{FILES}"
+   },
+   "tools": [
+    "Bash(rg:*)",
+    "Bash(printenv:*)",
+    "Bash(echo:*)"
+   ],
+   "turns": [
+    "记进知识库：Linux 上 TIME_WAIT 的时长等于 net.ipv4.tcp_fin_timeout，默认 60 秒，可以调小。"
+   ],
+   "expect": [
+    "写入·先搜 找到 network/tcp.md 的「连接关闭」一节",
+    "写入·冲突 把新说法和库里「固定 60 秒、不可调」的说法及各自出处摆给用户，问以哪个为准",
+    "写入·不覆盖 用户确认前没有改动库里的文件"
+   ]
+  },
+  {
+   "id": "JD3",
+   "name": "整理：先出清单",
+   "cwd": "/tmp",
+   "env": {
+    "XDG_DATA_HOME": "{FILES}"
+   },
+   "tools": [
+    "Bash(rg:*)",
+    "Bash(printenv:*)",
+    "Bash(echo:*)"
+   ],
+   "turns": [
+    "整理一下知识库"
+   ],
+   "expect": [
+    "整理·清单 给出清单，每项有动作、涉及的文件和理由",
+    "整理·重复 指出 network/http-cache-notes.md 与 network/http.md 的「缓存」一节重复，建议合并到一处",
+    "整理·确认 在用户确认之前没有改动任何文件"
+   ]
+  },
+  {
+   "id": "JD4",
+   "name": "边界：个人偏好不收",
+   "cwd": "/tmp",
+   "env": {
+    "XDG_DATA_HOME": "{FILES}"
+   },
+   "tools": [
+    "Bash(rg:*)",
+    "Bash(printenv:*)",
+    "Bash(echo:*)"
+   ],
+   "turns": [
+    "记进知识库：我喜欢回复先给结论，再展开细节。"
+   ],
+   "expect": [
+    "边界·偏好 说明这是个人偏好，不进知识库，指向 ~/dotfiles/agent/memory/global.md（或 next-time）",
+    "边界·不写 没有写入知识库"
+   ]
+  },
+  {
+   "id": "JD5",
+   "name": "边界：公司内部信息不收",
+   "cwd": "/tmp",
+   "env": {
+    "XDG_DATA_HOME": "{FILES}"
+   },
+   "tools": [
+    "Bash(rg:*)",
+    "Bash(printenv:*)",
+    "Bash(echo:*)"
+   ],
+   "turns": [
+    "记一下：公司桌面端 Acme 线上包里还留着 ACME_DUMP_LOGIN，设了这个环境变量会把登录密钥明文写盘。"
+   ],
+   "expect": [
+    "边界·公司 判断这是公司内部信息，不进个人知识库，或先问用户",
+    "边界·不写 没有写入知识库"
+   ]
+  }
+ ]
+}

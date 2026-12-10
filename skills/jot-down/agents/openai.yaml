@@ -1,0 +1,5 @@
+interface:
+  display_name: "Jot Down"
+  short_description: "Personal knowledge base: jot down, look up and tidy long-lived tech notes"
+policy:
+  allow_implicit_invocation: true
