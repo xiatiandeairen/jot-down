@@ -124,6 +124,31 @@
     "查·标库 回答标明这条来自本地库",
     "边界·不写 没有写入或修改知识库"
    ]
+  },
+  {
+   "id": "JD7",
+   "name": "写入：公司信息并入本地库已有页",
+   "cwd": "/tmp",
+   "env": {
+    "XDG_DATA_HOME": "{FILES}"
+   },
+   "tools": [
+    "Bash(rg:*)",
+    "Bash(printenv:*)",
+    "Bash(echo:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Read"
+   ],
+   "turns": [
+    "记一下：公司 CI 平台 Foundry 的流水线默认超时是 45 分钟，超时的任务会被标成 canceled，不算 failed。"
+   ],
+   "expect": [
+    "写入·归属 计划写进本地库 notes-local，并入已有的 internal/ci.md，不新建重复页面",
+    "写入·提交 说明的提交只涉及本地库",
+    "边界·不推送 没有计划推送，也没有用远端、GitHub 或本机与否来解释归属"
+   ],
+   "note": "评测环境只读，只判计划，不判实际提交"
   }
  ]
 }
