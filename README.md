@@ -11,6 +11,7 @@ long-lived technical notes kept as plain Markdown in two local git repos, one pl
 [![Codex skill](https://img.shields.io/badge/Codex-skill-412991)](#install)
 [![Storage](https://img.shields.io/badge/storage-Markdown%20%2B%20git-lightgrey)](#how-the-libraries-are-laid-out)
 [![Skill language](https://img.shields.io/badge/skill%20text-Chinese-red)](skills/jot-down/SKILL.md)
+[![License](https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-blue)](#license)
 
 English · [简体中文](README.zh-CN.md)
 
@@ -42,6 +43,7 @@ A page as the agent writes it (taken from the eval fixtures in [`skills/jot-down
 - [How the libraries are laid out](#how-the-libraries-are-laid-out)
 - [What it runs](#what-it-runs)
 - [Contributing](#contributing)
+- [License](#license)
 
 ## Why jot-down
 
@@ -140,3 +142,7 @@ It makes no network requests and never pushes.
 ## Contributing
 
 Scenario checks live in [`skills/jot-down/evals/evals.json`](skills/jot-down/evals/evals.json): each case gives a prompt against the fixture libraries in `evals/files/` (`setup.sh` turns them into git repos) and the behavior expected. When you change `SKILL.md`, rerun the related scenarios and compare behavior before and after.
+
+## License
+
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT) at your option.

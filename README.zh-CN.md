@@ -11,6 +11,7 @@
 [![Codex skill](https://img.shields.io/badge/Codex-skill-412991)](#安装)
 [![Storage](https://img.shields.io/badge/storage-Markdown%20%2B%20git-lightgrey)](#库的结构)
 [![Skill language](https://img.shields.io/badge/skill%20text-Chinese-red)](skills/jot-down/SKILL.md)
+[![License](https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-blue)](#许可证)
 
 [English](README.md) · 简体中文
 
@@ -42,6 +43,7 @@ agent 写出的一页（取自评测数据 [`skills/jot-down/evals/files/`](skil
 - [库的结构](#库的结构)
 - [它会运行什么](#它会运行什么)
 - [参与开发](#参与开发)
+- [许可证](#许可证)
 
 ## 为什么需要 jot-down
 
@@ -139,3 +141,7 @@ notes-local/           公司和工作相关的知识（内部工具、业务背
 ## 参与开发
 
 场景评测在 [`skills/jot-down/evals/evals.json`](skills/jot-down/evals/evals.json)：每条给出一句针对 `evals/files/` 里假知识库的输入（`setup.sh` 把它们变成 git 仓库）和预期行为。改 `SKILL.md` 后，重跑相关场景，对比改前改后的行为。
+
+## 许可证
+
+可任选 [Apache License, Version 2.0](LICENSE-APACHE) 或 [MIT license](LICENSE-MIT)。
