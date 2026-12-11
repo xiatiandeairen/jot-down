@@ -21,7 +21,7 @@
 
 <br>
 
-agent 写出的一页（取自评测数据 [`skills/jot-down/evals/files/`](skills/jot-down/evals/files/notes/network/tcp.md)）：
+agent 写出的一页（取自评测数据 [`evals/files/`](evals/files/notes/network/tcp.md)）：
 
 ```markdown
 # TCP
@@ -140,7 +140,7 @@ notes-local/           公司和工作相关的知识（内部工具、业务背
 
 ## 参与开发
 
-场景评测在 [`skills/jot-down/evals/evals.json`](skills/jot-down/evals/evals.json)：每条给出一句针对 `evals/files/` 里假知识库的输入（`setup.sh` 把它们变成 git 仓库）和预期行为。改 `SKILL.md` 后，重跑相关场景，对比改前改后的行为。
+场景评测在 [`evals/evals.json`](evals/evals.json)：每条给出一句针对 `evals/files/` 里假知识库的输入（`setup.sh` 把它们变成 git 仓库）和预期行为。改 `SKILL.md` 后，重跑相关场景，对比改前改后的行为。
 
 ## 许可证
 

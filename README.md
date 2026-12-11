@@ -21,7 +21,7 @@ English · [简体中文](README.zh-CN.md)
 
 <br>
 
-A page as the agent writes it (taken from the eval fixtures in [`skills/jot-down/evals/files/`](skills/jot-down/evals/files/notes/network/tcp.md)):
+A page as the agent writes it (taken from the eval fixtures in [`evals/files/`](evals/files/notes/network/tcp.md)):
 
 ```markdown
 # TCP
@@ -141,7 +141,7 @@ It makes no network requests and never pushes.
 
 ## Contributing
 
-Scenario checks live in [`skills/jot-down/evals/evals.json`](skills/jot-down/evals/evals.json): each case gives a prompt against the fixture libraries in `evals/files/` (`setup.sh` turns them into git repos) and the behavior expected. When you change `SKILL.md`, rerun the related scenarios and compare behavior before and after.
+Scenario checks live in [`evals/evals.json`](evals/evals.json): each case gives a prompt against the fixture libraries in `evals/files/` (`setup.sh` turns them into git repos) and the behavior expected. When you change `SKILL.md`, rerun the related scenarios and compare behavior before and after.
 
 ## License
 
