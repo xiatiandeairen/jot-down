@@ -1,5 +1,5 @@
 #!/bin/bash
-# 把两个假知识库（同步库 notes、本地库 notes-local）变成 git 仓库，供写入和提交类场景使用。
+# 把两个假知识库（通用库 notes、工作库 notes-local）变成 git 仓库，供写入和提交类场景使用。
 set -e
 for lib in notes notes-local; do
   cd "$(dirname "$0")/$lib"

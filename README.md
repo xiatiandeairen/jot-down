@@ -4,9 +4,9 @@
 
 A personal knowledge base skill for Claude Code and Codex. Say "jot this down", "check my notes" or "tidy my notes", and the agent writes, searches or reorganizes long-lived technical notes kept as Markdown in git.
 
-- Two libraries under `${XDG_DATA_HOME:-~/.local/share}`: `notes/` for general knowledge you may sync to a remote, and `notes-local/` for work-related knowledge that stays on this machine.
+- Two libraries under `${XDG_DATA_HOME:-~/.local/share}`: `notes/` for general technical knowledge and `notes-local/` for company and work knowledge. They are separate git repos, so you can decide for each one whether and where to back it up.
 - Each fact lives in one place; when a new note contradicts an old one, the agent shows both with their sources and lets you decide.
-- Every write is committed locally; nothing is pushed unless you ask.
+- Every write is committed to the library's local git repo.
 
 ## Install
 
