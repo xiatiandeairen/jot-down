@@ -1,6 +1,21 @@
 # jot-down
 
-个人知识库 skill：用户说"记一下""查知识库""整理知识库"时，agent 在两个本地 git 库里写入、查找、整理 Markdown 笔记。权威文档：[skills/jot-down/SKILL.md](skills/jot-down/SKILL.md)（skill 正文），[README.zh-CN.md](README.zh-CN.md)（给人看的介绍和安装）。
+个人知识库 skill：用户说"记一下""查知识库""整理知识库"时，agent 在两个本地 git 库里写入、查找、整理 Markdown 笔记。
+
+## 职责范围
+
+换个项目、换个时间仍然成立的技术知识归这里；只对某个人、某个仓库或某段时间成立的不收，告诉用户该放哪。
+
+- 负责：
+  - 写入、查找、整理通用库和工作库里的 Markdown 笔记
+  - 判断一条内容进哪个库，或者不收
+  - 让每条结论带日期和出处
+- 不负责：
+  - 用户的偏好、经验、教训：归用户的全局指令或 memory
+  - 只在一个代码仓库里成立的事实：归该项目的 memory 或 `AGENTS.md`
+  - 技术趋势判断和信号：不收
+  - 新旧说法矛盾时选哪个、整理哪几项：归用户决定
+  - 建库：库不存在时告诉用户，不自建
 
 ## 完成标准
 
@@ -10,10 +25,11 @@
 
 - `skills/jot-down/` 只放装给用户的文件，评测和假库放仓库根的 `evals/`（无检查）。
 - SKILL.md 和评测数据只写通用做法，不写作者本人的环境（本机路径、同步方式、个人偏好）（无检查）。
+- 两种语言的 README 一起改（无检查）。
 
 ## 先问人
 
-- 改 `skills/jot-down/`：先复制一份改前的目录，改完重跑至少 2 条相关场景对比；skill 按 README 的安装方式经软链装进 `~/.claude/skills/`、`~/.agents/skills/`，合入 main 即对已装的会话生效。
+- 改 `skills/jot-down/`：先复制一份改前的目录，改完重跑至少 2 条相关场景对比；skill 经软链装进 `~/.claude/skills/`、`~/.agents/skills/`，合入 main 即对已装的会话生效。
 - 改库的格式：两个库的名字和归属、页面前两行、结论的出处写法。用户已有的库按旧格式写成。
 - 读写用户真实的知识库（`${XDG_DATA_HOME:-~/.local/share}` 下的 `notes/`、`notes-local/`）；测试用 `evals/files/` 的假库。
 
@@ -24,7 +40,6 @@
 | 改写入、查、整理的行为，或收什么、不收什么 | skills/jot-down/SKILL.md |
 | 加或改场景 | evals/evals.json，假库在 evals/files/ |
 | Codex 下的显示名和隐式调用 | skills/jot-down/agents/openai.yaml |
-| 改 README | README.md、README.zh-CN.md 两份一起改 |
 
 ## 坑
 
